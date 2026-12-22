@@ -1,20 +1,6 @@
 export interface MatchData {
-    matchId: string;
-    puuid: string;
-    championId: string;
-    role: Role;
-    gameMode: GameMode;
-    result: Result;
-    kda: [number, number, number];
-    gameDuration: number;
-    visionScore: number;
-    dmgToChampions: number;
-    dmgTaken: number;
-    goldEarned: number;
-
-    csPerMinute: number[];
-    deathTimestamps: number[];
-    itemTimestamps: ItemTimestamps[];
+    riotParticipant: RiotParticipant;
+    riotTimelineData: TimelineData;
 }
 
 interface ItemTimestamps {
@@ -50,6 +36,26 @@ export interface RiotParticipant {
     queueId: number;
     championId: number;
     participantId: string;
+    gamePatch: string;
+}
+
+export interface TimelineData {
+    csPerMinute: number[];
+    deathTimestamps: number[];
+    itemTimestamps: ItemTimestamps[];
+}
+
+export interface DDragonData {
+    data: Record<string, DDragonItem>;
+}
+
+export interface DDragonItem {
+    name: string;
+    maps: Record<string, boolean>;
+    from?: string[];
+    into?: string[];
+    depth?: number;
+    tags: string[];
 }
 
 export interface RiotMatchTimelineData {

@@ -1,42 +1,34 @@
+export interface MatchDetails {
+    matchData: MatchData;
+    timelineData: TimelineData;
+}
+
 export interface MatchData {
-    riotParticipant: RiotParticipant;
-    riotTimelineData: TimelineData;
-}
-
-interface ItemTimestamps {
-    itemId: number;
-    timestamp: number;
-}
-
-type Role = 'TOP' | 'JGL' | 'MID' | 'SUP' | 'ADC';
-type GameMode = 'SOLO/DUO' | 'FLEX' | 'UNRANKED';
-type Result = 'WIN' | 'LOSS';
-
-export interface RiotMatchData {
-    info: RiotMatchInfo;
-}
-
-export interface RiotMatchInfo {
     gameVersion: string;
-    participants: RiotParticipant[];
+    gameMode: GameMode;
+    gameDuration: number;
+    gameEndTimestamp: number;
+    selectedParticipant: Participant;
 }
 
-export interface RiotParticipant {
+export interface Participant {
     puuid: string;
-    win: boolean;
+    participantId: string;
+    championId: number;
+    championName: string;
+
+    role: Role;
+    result: Result;
+
     visionScore: number;
+
     totalDamageDealtToChampions: number;
     goldEarned: number;
     totalDamageTaken: number;
-    gameDuration: number;
+
     kills: number;
     deaths: number;
     assists: number;
-    teamPosition: string;
-    queueId: number;
-    championId: number;
-    participantId: string;
-    gamePatch: string;
 }
 
 export interface TimelineData {
@@ -45,44 +37,11 @@ export interface TimelineData {
     itemTimestamps: ItemTimestamps[];
 }
 
-export interface DDragonData {
-    data: Record<string, DDragonItem>;
-}
-
-export interface DDragonItem {
-    name: string;
-    maps: Record<string, boolean>;
-    from?: string[];
-    into?: string[];
-    depth?: number;
-    tags: string[];
-}
-
-export interface RiotMatchTimelineData {
-    info: RiotMatchTimelineInfo;
-}
-
-export interface RiotMatchTimelineInfo {
-    participants: RiotParticipant[];
-    frames: RiotFrame[];
-}
-
-export interface RiotFrame {
-    participantFrames: Record<string, FrameData>;
-    events: RiotEvent[];
-}
-
-export interface FrameData {
-    jungleMinionsKilled: number;
-    minionsKilled: number;
-}
-
-export interface RiotEvent {
-    type: RiotEventType;
+interface ItemTimestamps {
+    itemId: number;
     timestamp: number;
-    victimId?: string;
-    participantId?: string;
-    itemId?: number;
 }
 
-type RiotEventType = 'CHAMPION_KILL' | 'ITEM_PURCHASED';
+export type Role = 'Top' | 'Jgl' | 'Mid' | 'Sup' | 'Adc';
+export type GameMode = 'SOLO/DUO' | 'FLEX' | 'UNRANKED';
+type Result = 'WIN' | 'LOSS';

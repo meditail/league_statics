@@ -3,5 +3,3 @@ export interface RiotAccountResponse {
     gameName: string;
     tagLine: string;
 }
-
-export interface MatchResponse {}

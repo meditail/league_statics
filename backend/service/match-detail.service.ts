@@ -1,20 +1,11 @@
 import riotFetch from '../utlis/riot-fetch';
 import regionMapper from '../utlis/region-mapper';
-import {
-    GameMode,
-    MatchData,
-    MatchDetails,
-    Role,
-    TimelineData,
-} from '../model/model.interface';
-import { RiotMatchData } from '../model/riot-match.interface';
-import TimelineService from './timeline.service';
+import { MatchData } from '../model/model.interface';
 import MatchService from './match.service';
 
-const matchService = new MatchService();
-const timelineService = new TimelineService();
-
 export default class MatchDetailService {
+    constructor(private readonly matchService = new MatchService()) {}
+
     async getMatchesByPuuid(region: string, puuid: string): Promise<string[]> {
         const mappedregion = regionMapper(region);
 
@@ -31,30 +22,15 @@ export default class MatchDetailService {
         return riotData.data;
     }
 
-    async getMatchDetails(
-        region: string,
-        puuid: string,
-        matchId: string,
-    ): Promise<MatchDetails> {
+    async getMatchDetails(region: string, matchId: string): Promise<MatchData> {
         const mappedregion = regionMapper(region);
 
         const matchUrl = `https://${mappedregion}.api.riotgames.com/lol/match/v5/matches/${matchId}`;
-        const matchData = await matchService.getMatchData(
+        const matchData = await this.matchService.getMatchData(
             matchUrl,
-            puuid,
             matchId,
         );
 
-        const timelineUrl = `https://${mappedregion}.api.riotgames.com/lol/match/v5/matches/${matchId}/timeline`;
-        const timelineData = await timelineService.getTimelineData(
-            timelineUrl,
-            matchData.gameVersion,
-            puuid,
-        );
-
-        return {
-            matchData,
-            timelineData,
-        };
+        return matchData;
     }
 }

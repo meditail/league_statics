@@ -12,7 +12,7 @@ interface RiotMatchInfo {
 
 interface RiotMatchParticipant {
     puuid: string;
-    participantId: string;
+    participantId: number;
     championId: number;
     championName: string;
 

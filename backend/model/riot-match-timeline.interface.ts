@@ -2,27 +2,27 @@ export interface RiotMatchTimelineData {
     info: RiotMatchTimelineInfo;
 }
 
-interface RiotMatchTimelineInfo {
+export interface RiotMatchTimelineInfo {
     participants: RiotMatchParticipantPartial[];
     frames: RiotFrame[];
 }
 
-interface RiotMatchParticipantPartial {
+export interface RiotMatchParticipantPartial {
     puuid: string;
-    participantId: string;
+    participantId: number;
 }
 
-interface RiotFrame {
+export interface RiotFrame {
     participantFrames: Record<string, RiotFrameData>;
     events: RiotEvent[];
 }
 
-interface RiotFrameData {
+export interface RiotFrameData {
     jungleMinionsKilled: number;
     minionsKilled: number;
 }
 
-interface RiotEvent {
+export interface RiotEvent {
     type: RiotEventType;
     timestamp: number;
     victimId?: string;
@@ -30,4 +30,4 @@ interface RiotEvent {
     itemId?: number;
 }
 
-type RiotEventType = 'CHAMPION_KILL' | 'ITEM_PURCHASED';
+export type RiotEventType = 'CHAMPION_KILL' | 'ITEM_PURCHASED';

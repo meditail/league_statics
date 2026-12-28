@@ -1,14 +1,10 @@
-export interface MatchDetails {
-    matchData: MatchData;
-    timelineData: TimelineData;
-}
-
 export interface MatchData {
+    matchId: string;
     gameVersion: string;
     gameMode: GameMode;
     gameDuration: number;
     gameEndTimestamp: number;
-    selectedParticipant: Participant;
+    participants: Participant[];
 }
 
 export interface Participant {
@@ -29,19 +25,28 @@ export interface Participant {
     kills: number;
     deaths: number;
     assists: number;
+
+    timelineData: TimelineData;
 }
 
 export interface TimelineData {
-    csPerMinute: number[];
-    deathTimestamps: number[];
-    itemTimestamps: ItemTimestamps[];
+    csPerMinute: CsPerMinute[];
+    events: ParticipantEvent[];
 }
 
-interface ItemTimestamps {
-    itemId: number;
-    timestamp: number;
+export interface CsPerMinute {
+    minute: number;
+    cs: number;
 }
+
+export interface ParticipantEvent {
+    type: EventType;
+    timestamp: number;
+    itemId?: string;
+}
+
+export type EventType = 'CHAMPION_KILL' | 'ITEM_PURCHASED';
 
 export type Role = 'Top' | 'Jgl' | 'Mid' | 'Sup' | 'Adc';
 export type GameMode = 'SOLO/DUO' | 'FLEX' | 'UNRANKED';
-type Result = 'WIN' | 'LOSS';
+export type Result = 'WIN' | 'LOSS';

@@ -4,7 +4,7 @@ export default class DDragonService {
     private versions: string[] | null = null;
     private itemCache = new Map<string, Record<string, DDragonItem>>();
 
-    async getFullItemList(patch: string): Promise<number[]> {
+    async getFullItemList(patch: string): Promise<Set<string>> {
         if (!this.versions) this.versions = await this.getVersions();
 
         let ddragonVersion = this.versions.find((version) =>
@@ -15,16 +15,18 @@ export default class DDragonService {
 
         const ddragonItemData = await this.getDDragonItemData(ddragonVersion);
 
-        return Object.entries(ddragonItemData)
-            .filter(
-                ([_, item]) =>
-                    item.maps['11'] &&
-                    item.depth &&
-                    item.depth >= 3 &&
-                    !item.tags.includes('Boots') &&
-                    (!item.into || item.into.length === 0),
-            )
-            .map(([itemId]) => Number(itemId));
+        return new Set(
+            Object.entries(ddragonItemData)
+                .filter(
+                    ([_, item]) =>
+                        item.maps['11'] &&
+                        item.depth &&
+                        item.depth >= 3 &&
+                        !item.tags.includes('Boots') &&
+                        (!item.into || item.into.length === 0),
+                )
+                .map(([itemId]) => itemId),
+        );
     }
 
     clearCache(): void {

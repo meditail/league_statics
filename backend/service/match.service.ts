@@ -1,11 +1,18 @@
-import { GameMode, MatchData, Role } from '../model/model.interface';
+import {
+    GameMode,
+    MatchData,
+    Participant,
+    Role,
+} from '../model/model.interface';
 import { RiotMatchData } from '../model/riot-match.interface';
 import riotFetch from '../utlis/riot-fetch';
+import TimelineService from '../service/timeline.service';
 
 export default class MatchService {
+    constructor(private readonly timelineService = new TimelineService()) {}
+
     async getMatchData(
         matchInfoUrl: string,
-        puuid: string,
         matchId: string,
     ): Promise<MatchData> {
         const riotData = await riotFetch<RiotMatchData>(matchInfoUrl);
@@ -21,11 +28,44 @@ export default class MatchService {
             .slice(0, 2)
             .join('.');
 
-        const selectedParticipant = riotData.data.info.participants.find(
-            (p) => p.puuid === puuid,
+        const timelineData = await this.timelineService.getTimelineData(
+            matchInfoUrl + '/timeline',
+            gameVersion,
         );
 
-        if (!selectedParticipant) throw new Error(`No participant found`);
+        const participants: Participant[] = riotData.data.info.participants.map(
+            (participant) => ({
+                puuid: participant.puuid,
+                participantId: String(participant.participantId),
+                championId: participant.championId,
+                championName: participant.championName,
+
+                role: this.convertToRole(participant.teamPosition),
+                result: participant.win ? 'WIN' : 'LOSS',
+
+                visionScore: participant.visionScore,
+
+                totalDamageDealtToChampions:
+                    participant.totalDamageDealtToChampions,
+                goldEarned: participant.goldEarned,
+                totalDamageTaken: participant.totalDamageTaken,
+
+                kills: participant.kills,
+                deaths: participant.deaths,
+                assists: participant.assists,
+
+                timelineData: timelineData.get(
+                    String(participant.participantId),
+                ) ?? {
+                    csPerMinute: [],
+                    events: [],
+                },
+            }),
+        );
+
+        if (participants.length !== 10) {
+            throw new Error('Not enough participants');
+        }
 
         return {
             matchId,
@@ -33,26 +73,7 @@ export default class MatchService {
             gameMode: this.convertToGameMode(riotData.data.info.queueId),
             gameDuration: riotData.data.info.gameDuration,
             gameEndTimestamp: riotData.data.info.gameEndTimestamp,
-            selectedParticipant: {
-                puuid: selectedParticipant.puuid,
-                participantId: selectedParticipant.participantId,
-                championId: selectedParticipant.championId,
-                championName: selectedParticipant.championName,
-
-                role: this.convertToRole(selectedParticipant.teamPosition),
-                result: selectedParticipant.win ? 'WIN' : 'LOSS',
-
-                visionScore: selectedParticipant.visionScore,
-
-                totalDamageDealtToChampions:
-                    selectedParticipant.totalDamageDealtToChampions,
-                goldEarned: selectedParticipant.goldEarned,
-                totalDamageTaken: selectedParticipant.totalDamageTaken,
-
-                kills: selectedParticipant.kills,
-                deaths: selectedParticipant.deaths,
-                assists: selectedParticipant.assists,
-            },
+            participants: participants,
         };
     }
 

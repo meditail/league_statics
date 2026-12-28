@@ -3,9 +3,11 @@ import regionMapper from '../utlis/region-mapper';
 import { RiotAccountResponse } from '../model/response.interface';
 import MatchDetailService from './match-detail.service';
 
-const matchDetailService = new MatchDetailService();
-
 export default class ProfileService {
+    constructor(
+        private readonly matchDetailService = new MatchDetailService(),
+    ) {}
+
     async getRiotId(
         region: string,
         playerName: string,
@@ -33,14 +35,13 @@ export default class ProfileService {
             console.error(`[SYNC ${jobId}] Fatal error:`, error);
         });*/
 
-        const matchIds = await matchDetailService.getMatchesByPuuid(
+        const matchIds = await this.matchDetailService.getMatchesByPuuid(
             region,
             puuid,
         );
 
-        const result = await matchDetailService.getMatchDetails(
+        const result = await this.matchDetailService.getMatchDetails(
             region,
-            puuid,
             matchIds[0],
         );
 
@@ -54,7 +55,7 @@ export default class ProfileService {
     ): Promise<void> {
         console.log(`[SYNC ${jobId}] Started`);
 
-        const matchIds = await matchDetailService.getMatchesByPuuid(
+        const matchIds = await this.matchDetailService.getMatchesByPuuid(
             region,
             puuid,
         );
@@ -65,9 +66,8 @@ export default class ProfileService {
 
         for (let i = 0; i < matchIds.length; i++) {
             console.log(`[SYNC ${jobId}] Start: ${i}`);
-            const result = await matchDetailService.getMatchDetails(
+            const result = await this.matchDetailService.getMatchDetails(
                 region,
-                puuid,
                 matchIds[i],
             );
             console.log(`[SYNC ${jobId}] End: ${i}`);

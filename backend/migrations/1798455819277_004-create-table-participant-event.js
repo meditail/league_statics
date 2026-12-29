@@ -21,7 +21,7 @@ export const up = (pgm) => {
 
             FOREIGN KEY (match_id, puuid)
                 REFERENCES match_participant(match_id, puuid)
-        ),
+        );
     `);
 };
 

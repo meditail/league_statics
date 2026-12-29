@@ -1,7 +1,7 @@
 import express, { Request, Response } from 'express';
 import ProfileService from '../service/profile.service';
 import { MatchesParams, ProfileParams } from '../model/params.interface';
-import { MatchDataRepo } from '../database/repos/MatchDataRepo';
+import { MatchDataRepo } from '../database/repos/match-data-repo';
 
 const profileService = new ProfileService();
 const matchDataRepo = new MatchDataRepo();
@@ -24,14 +24,11 @@ profileRouter.get(
     async (req: Request<MatchesParams>, res: Response) => {
         const { region, puuid } = req.params;
 
-        await matchDataRepo.create({
-            matchId: '1234',
-            gameDuration: 1234,
-            gameEndTimestamp: 12345678,
-            gameMode: 'SOLO/DUO',
-            gameVersion: '2.16',
-            participants: [],
-        });
+        const result = await matchDataRepo.findById('1234');
+
+        if (result) {
+            console.log(result);
+        }
 
         //const result = await profileService.syncProfile(region, puuid);
 

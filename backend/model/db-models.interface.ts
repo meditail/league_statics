@@ -43,3 +43,11 @@ export interface ParticipantEventDB {
     timestamp: number;
     itemId?: string;
 }
+
+export interface AccountDataDB {
+    puuid: string;
+    region: string;
+    playerName: string;
+    tag: string;
+    lastUpdated: Date;
+}

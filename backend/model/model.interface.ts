@@ -1,3 +1,11 @@
+export interface AccountData {
+    puuid: string;
+    region: string;
+    playerName: string;
+    tag: string;
+    lastUpdated: Date;
+}
+
 export interface MatchData {
     matchId: string;
     gameVersion: string;

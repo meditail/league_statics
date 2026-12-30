@@ -1,7 +1,7 @@
 import { ParticipantEventDB } from '../../model/db-models.interface';
 import { db } from '../database';
 
-export class ParticipantEvent {
+export class ParticipantEventRepo {
     async findAllByMatchId(matchId: string): Promise<ParticipantEventDB[]> {
         const sql = `
                 SELECT 

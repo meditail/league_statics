@@ -49,5 +49,5 @@ export interface AccountDataDB {
     region: string;
     playerName: string;
     tag: string;
-    lastUpdated: Date;
+    lastUpdated: Date | null;
 }

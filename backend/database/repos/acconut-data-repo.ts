@@ -1,5 +1,6 @@
 import { AccountDataDB } from '../../model/db-models.interface';
 import { AccountData } from '../../model/model.interface';
+import { toAccountData } from '../../utlis/database-mapper';
 import { db } from '../database';
 
 export class AccountDataRepo {
@@ -26,7 +27,7 @@ export class AccountDataRepo {
         region: string,
         playerName: string,
         tag: string,
-    ): Promise<AccountDataDB | null> {
+    ): Promise<AccountData | null> {
         const sql = `
             SELECT 
                 puuid as "puuid",
@@ -49,7 +50,31 @@ export class AccountDataRepo {
 
         if (result.rows.length === 0) return null;
 
-        return result.rows[0];
+        return toAccountData(result.rows[0]);
+    }
+
+    async createOrUpdate(accountData: AccountData): Promise<void> {
+        const sql = `
+            INSERT INTO account_data (
+                puuid,
+                region,
+                player_name,
+                tag
+            )
+            VALUES ($1, $2, $3, $4)
+            ON CONFLICT (puuid)
+            DO UPDATE SET
+                region = EXCLUDED.region,
+                player_name = EXCLUDED.player_name,
+                tag = EXCLUDED.tag
+        `;
+
+        await db.query<AccountDataDB>(sql, [
+            accountData.puuid,
+            accountData.region,
+            accountData.playerName,
+            accountData.tag,
+        ]);
     }
 
     async updateRegionPlayerNameTag(accountData: AccountData): Promise<void> {

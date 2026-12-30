@@ -1,5 +1,5 @@
-export interface RiotAccountResponse {
-    puuid: string;
-    gameName: string;
-    tagLine: string;
+export interface CustomResponse<T> {
+    statusCode: number;
+    msg?: string;
+    data?: T;
 }

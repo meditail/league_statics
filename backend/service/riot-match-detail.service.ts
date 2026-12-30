@@ -1,15 +1,12 @@
 import riotFetch from '../utlis/riot-fetch';
-import regionMapper from '../utlis/region-mapper';
 import { MatchData } from '../model/model.interface';
-import MatchService from './match.service';
+import RiotMatchService from './riot-match.service';
 
-export default class MatchDetailService {
-    constructor(private readonly matchService = new MatchService()) {}
+export default class RiotMatchDetailService {
+    constructor(private readonly matchService = new RiotMatchService()) {}
 
     async getMatchesByPuuid(region: string, puuid: string): Promise<string[]> {
-        const mappedregion = regionMapper(region);
-
-        const url = `https://${mappedregion}.api.riotgames.com/lol/match/v5/matches/by-puuid/${puuid}/ids?start=0&count=100`;
+        const url = `https://${region}.api.riotgames.com/lol/match/v5/matches/by-puuid/${puuid}/ids?start=0&count=100`;
 
         const riotData = await riotFetch<string[]>(url);
 
@@ -23,9 +20,7 @@ export default class MatchDetailService {
     }
 
     async getMatchDetails(region: string, matchId: string): Promise<MatchData> {
-        const mappedregion = regionMapper(region);
-
-        const matchUrl = `https://${mappedregion}.api.riotgames.com/lol/match/v5/matches/${matchId}`;
+        const matchUrl = `https://${region}.api.riotgames.com/lol/match/v5/matches/${matchId}`;
         const matchData = await this.matchService.getMatchData(
             matchUrl,
             matchId,

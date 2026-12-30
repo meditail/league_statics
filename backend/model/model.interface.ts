@@ -3,7 +3,7 @@ export interface AccountData {
     region: string;
     playerName: string;
     tag: string;
-    lastUpdated: Date;
+    lastUpdated: Date | null;
 }
 
 export interface MatchData {

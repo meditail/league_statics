@@ -6,10 +6,10 @@ import {
 } from '../model/model.interface';
 import { RiotMatchData } from '../model/riot-match.interface';
 import riotFetch from '../utlis/riot-fetch';
-import TimelineService from '../service/timeline.service';
+import RiotTimelineService from './riot-timeline.service';
 
-export default class MatchService {
-    constructor(private readonly timelineService = new TimelineService()) {}
+export default class RiotMatchService {
+    constructor(private readonly timelineService = new RiotTimelineService()) {}
 
     async getMatchData(
         matchInfoUrl: string,

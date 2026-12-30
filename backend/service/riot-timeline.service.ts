@@ -1,18 +1,12 @@
-import {
-    CsPerMinute,
-    ParticipantEvent,
-    TimelineData,
-} from '../model/model.interface';
+import { TimelineData } from '../model/model.interface';
 import {
     RiotEvent,
-    RiotFrame,
-    RiotMatchParticipantPartial,
     RiotMatchTimelineData,
 } from '../model/riot-match-timeline.interface';
 import riotFetch from '../utlis/riot-fetch';
 import DDragonService from './ddragon.service';
 
-export default class TimelineService {
+export default class RiotTimelineService {
     constructor(private readonly ddragonService = new DDragonService()) {}
 
     async getTimelineData(

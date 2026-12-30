@@ -1,9 +1,8 @@
 import { Pool } from 'pg';
+import dotenv from 'dotenv';
+
+dotenv.config();
 
 export const db = new Pool({
-    user: 'postgres',
-    password: 'mysecretpassword',
-    host: process.env.DB_HOST,
-    port: 5432,
-    database: 'league_statics',
+    connectionString: process.env.DATABASE_URL,
 });

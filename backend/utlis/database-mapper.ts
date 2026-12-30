@@ -1,5 +1,10 @@
-import { MatchDataDB, MatchParticipantDB } from '../model/db-models.interface';
 import {
+    AccountDataDB,
+    MatchDataDB,
+    MatchParticipantDB,
+} from '../model/db-models.interface';
+import {
+    AccountData,
     GameMode,
     MatchData,
     Participant,
@@ -42,5 +47,15 @@ export function toParticipant(participant: MatchParticipantDB): Participant {
             csPerMinute: [],
             events: [],
         },
+    };
+}
+
+export function toAccountData(accountData: AccountDataDB): AccountData {
+    return {
+        puuid: accountData.puuid,
+        lastUpdated: accountData.lastUpdated,
+        playerName: accountData.playerName,
+        region: accountData.region,
+        tag: accountData.tag,
     };
 }

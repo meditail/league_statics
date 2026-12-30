@@ -1,10 +1,9 @@
-export interface ProfileParams {
+export interface AccountParams {
     region: string;
     playerName: string;
     tag: string;
 }
 
-export interface MatchesParams {
-    region: string;
+export interface MatchRouterParams {
     puuid: string;
 }

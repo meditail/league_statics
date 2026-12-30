@@ -10,17 +10,17 @@ export const shorthands = undefined;
  */
 export const up = (pgm) => {
     pgm.sql(`
-        CREATE TABLE account_data {
-            puuid VARCHAR(64) PRIMARY KEY,
+        CREATE TABLE account_data (
+            puuid VARCHAR(128) PRIMARY KEY,
             
             region VARCHAR(32) NOT NULL,
             tag VARCHAR(8) NOT NULL,
             player_name VARCHAR(64) NOT NULL,
 
-            last_updated TIMESTAMPZ,
+            last_updated TIMESTAMPTZ,
 
             UNIQUE(region, player_name, tag)
-        }    
+        );
     `);
 };
 

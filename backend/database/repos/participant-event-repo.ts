@@ -25,7 +25,7 @@ export class ParticipantEventRepo {
                 SELECT 
                     id as "id",
                     match_id as "matchId",
-                    puuid as "puuid"
+                    puuid as "puuid",
                     type as "type",
                     timestamp as "timestamp",
                     item_id as "itemId"
@@ -49,7 +49,7 @@ export class ParticipantEventRepo {
             const offset = index * varCount;
 
             values.push(
-                item.match_id,
+                item.matchId,
                 item.puuid,
                 item.type,
                 item.timestamp,

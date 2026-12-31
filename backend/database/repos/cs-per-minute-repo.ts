@@ -6,9 +6,9 @@ export class CsPerMinuteRepo {
         const sql = `
             SELECT 
                 match_id as "matchId",
-                puuid as "puuid"
+                puuid as "puuid",
                 minute as "minute",
-                cs as "cs",
+                cs as "cs"
             FROM cs_per_minute
             WHERE match_id = $1
         `;
@@ -22,9 +22,9 @@ export class CsPerMinuteRepo {
         const sql = `
             SELECT 
                 match_id as "matchId",
-                puuid as "puuid"
+                puuid as "puuid",
                 minute as "minute",
-                cs as "cs",
+                cs as "cs"
             FROM cs_per_minute
             WHERE match_id = ANY($1)
         `;

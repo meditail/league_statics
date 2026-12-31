@@ -1,13 +1,18 @@
 import {
     AccountDataDB,
+    CsPerMinuteDB,
     MatchDataDB,
     MatchParticipantDB,
+    ParticipantEventDB,
 } from '../model/db-models.interface';
 import {
     AccountData,
+    CsPerMinute,
+    EventType,
     GameMode,
     MatchData,
     Participant,
+    ParticipantEvent,
     Result,
     Role,
 } from '../model/model.interface';
@@ -57,5 +62,22 @@ export function toAccountData(accountData: AccountDataDB): AccountData {
         playerName: accountData.playerName,
         region: accountData.region,
         tag: accountData.tag,
+    };
+}
+
+export function toCsPerMinute(csPerMinute: CsPerMinuteDB): CsPerMinute {
+    return {
+        cs: csPerMinute.cs,
+        minute: csPerMinute.minute,
+    };
+}
+
+export function toParticipantEvent(
+    participantEvent: ParticipantEventDB,
+): ParticipantEvent {
+    return {
+        timestamp: participantEvent.timestamp,
+        type: participantEvent.type as EventType,
+        itemId: participantEvent.itemId,
     };
 }

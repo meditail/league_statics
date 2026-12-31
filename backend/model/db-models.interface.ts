@@ -28,15 +28,15 @@ export interface MatchParticipantDB {
 }
 
 export interface CsPerMinuteDB {
-    matchId: number;
-    puuid: number;
+    matchId: string;
+    puuid: string;
     minute: number;
     cs: number;
 }
 
 export interface ParticipantEventDB {
     id: number;
-    match_id: string;
+    matchId: string;
     puuid: string;
 
     type: string;

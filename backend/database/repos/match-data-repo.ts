@@ -2,6 +2,7 @@ import { MatchDataDB } from '../../model/db-models.interface';
 import { MatchData } from '../../model/model.interface';
 import { db } from '../database';
 import { toMatchData } from '../../utlis/database-mapper';
+import { PoolClient } from 'pg';
 
 interface MatchDataId {
     match_id: string;
@@ -58,7 +59,7 @@ export class MatchDataRepo {
         return result.rows.map((m) => m.match_id);
     }
 
-    async create(matchData: MatchData): Promise<void> {
+    async create(matchData: MatchData, pool: PoolClient): Promise<void> {
         const sql = `
             INSERT INTO match_data (
                 match_id,
@@ -70,7 +71,7 @@ export class MatchDataRepo {
             VALUES ($1, $2, $3, $4, $5)
         `;
 
-        await db.query(sql, [
+        await pool.query(sql, [
             matchData.matchId,
             matchData.gameMode,
             matchData.gameVersion,

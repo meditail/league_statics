@@ -4,7 +4,10 @@ import {
     Participant,
     Role,
 } from '../model/model.interface';
-import { RiotMatchData } from '../model/riot-match.interface';
+import {
+    RiotMatchData,
+    RiotMatchParticipant,
+} from '../model/riot-match.interface';
 import riotFetch from '../utlis/riot-fetch';
 import RiotTimelineService from './riot-timeline.service';
 
@@ -40,7 +43,7 @@ export default class RiotMatchService {
                 championId: participant.championId,
                 championName: participant.championName,
 
-                role: this.convertToRole(participant.teamPosition),
+                role: this.convertToRole(this.getPlayerPosition(participant)),
                 result: participant.win ? 'WIN' : 'LOSS',
 
                 visionScore: participant.visionScore,
@@ -105,5 +108,25 @@ export default class RiotMatchService {
             default:
                 throw new Error(`teamPosition unknown: ${teamPosition}`);
         }
+    }
+
+    private getPlayerPosition(participant: RiotMatchParticipant): string {
+        const positions = [
+            participant.teamPosition,
+            participant.individualPosition,
+            participant.positionAssignedByMatchmaking,
+        ];
+
+        const position = positions.find((position) =>
+            ['TOP', 'JUNGLE', 'MIDDLE', 'BOTTOM', 'UTILITY'].includes(position),
+        );
+
+        if (!position) {
+            throw new Error(
+                `No valid position found for participant ${participant.puuid}`,
+            );
+        }
+
+        return position;
     }
 }

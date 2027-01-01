@@ -1,3 +1,4 @@
+import { PoolClient } from 'pg';
 import { ParticipantEventDB } from '../../model/db-models.interface';
 import { db } from '../database';
 
@@ -38,7 +39,10 @@ export class ParticipantEventRepo {
         return result.rows;
     }
 
-    async createMany(participantEvent: ParticipantEventDB[]): Promise<void> {
+    async createMany(
+        participantEvent: ParticipantEventDB[],
+        pool: PoolClient,
+    ): Promise<void> {
         if (participantEvent.length === 0) return;
 
         const values: unknown[] = [];
@@ -73,6 +77,6 @@ export class ParticipantEventRepo {
                 VALUES ${placeholders.join(', ')}
             `;
 
-        await db.query(sql, values);
+        await pool.query(sql, values);
     }
 }

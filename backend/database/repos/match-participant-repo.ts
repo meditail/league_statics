@@ -2,6 +2,7 @@ import { MatchParticipantDB } from '../../model/db-models.interface';
 import { db } from '../database';
 import { toParticipant } from '../../utlis/database-mapper';
 import { Participant } from '../../model/model.interface';
+import { PoolClient } from 'pg';
 
 export class MatchParticipantRepo {
     async findAllByMatchId(matchId: string): Promise<Participant[]> {
@@ -58,54 +59,10 @@ export class MatchParticipantRepo {
         return result.rows;
     }
 
-    async create(participant: Participant, matchId: string): Promise<void> {
-        const sql = `
-            INSERT INTO match_participant(
-                match_id,
-                puuid,
-                participant_id,
-                champion_id,
-                champion_name,
-
-                role,
-                result,
-
-                vision_score,
-
-                total_damage_dealt_to_champions,
-                gold_earned,
-                total_damage_taken,
-
-                kills,
-                deaths,
-                assists
-            )
-            VALUES($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
-        `;
-
-        await db.query(sql, [
-            matchId,
-            participant.puuid,
-            participant.participantId,
-            participant.championId,
-            participant.championName,
-
-            participant.role,
-            participant.result,
-
-            participant.visionScore,
-
-            participant.totalDamageDealtToChampions,
-            participant.goldEarned,
-            participant.totalDamageTaken,
-
-            participant.kills,
-            participant.deaths,
-            participant.assists,
-        ]);
-    }
-
-    async createMany(participants: MatchParticipantDB[]): Promise<void> {
+    async createMany(
+        participants: MatchParticipantDB[],
+        pool: PoolClient,
+    ): Promise<void> {
         if (participants.length === 0) return;
 
         const values: unknown[] = [];
@@ -162,6 +119,6 @@ export class MatchParticipantRepo {
         VALUES ${placeholders.join(', ')}
     `;
 
-        await db.query(sql, values);
+        await pool.query(sql, values);
     }
 }

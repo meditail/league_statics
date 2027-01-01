@@ -106,4 +106,23 @@ export class AccountDataRepo {
 
         await db.query(sql, [puuid]);
     }
+
+    async findByPuuid(puuid: string): Promise<AccountData | null> {
+        const sql = `
+            SELECT 
+                puuid as "puuid",
+                region as "region",
+                player_name as "playerName",
+                tag as "tag",
+                last_updated as "lastUpdated"
+            FROM account_data
+            WHERE puuid = $1
+        `;
+
+        const result = await db.query<AccountDataDB>(sql, [puuid]);
+
+        if (result.rows.length === 0) return null;
+
+        return toAccountData(result.rows[0]);
+    }
 }

@@ -7,3 +7,12 @@ export interface AccountParams {
 export interface MatchRouterParams {
     puuid: string;
 }
+
+export interface SyncParams {
+    region: string;
+    puuid: string;
+}
+
+export interface InspectMatchParams {
+    matchId: string;
+}

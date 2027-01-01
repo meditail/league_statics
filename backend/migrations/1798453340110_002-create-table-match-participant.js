@@ -22,7 +22,7 @@ export const up = (pgm) => {
 
             vision_score INT,
             total_damage_dealt_to_champions INT,
-            golde_earned INT,
+            gold_earned INT,
             total_damage_taken INT,
 
             kills INT,

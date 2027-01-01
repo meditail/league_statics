@@ -1,15 +1,21 @@
 import express, { Request, Response } from 'express';
-import { AccountParams, MatchRouterParams } from '../model/params.interface';
+import {
+    AccountParams,
+    InspectMatchParams,
+    MatchRouterParams,
+} from '../model/params.interface';
 import logger from '../utlis/logger';
 import { AccountDataService } from '../service/account-data.service';
 import regionMapper from '../utlis/region-mapper';
 import { CustomResponse } from '../model/response.interface';
 import { AccountData } from '../model/model.interface';
 import { MatchDataService } from '../service/match-data.service';
+import RiotMatchDetailService from '../service/riot-match-detail.service';
 
 const accountRouter = express.Router();
 const accountDataService = new AccountDataService();
 const matchDataService = new MatchDataService();
+const riotMatchDetailService = new RiotMatchDetailService();
 
 accountRouter.get(
     '/:region/:playerName/:tag',
@@ -67,6 +73,23 @@ accountRouter.get(
                 msg: errText,
             });
         }
+    },
+);
+
+accountRouter.get(
+    '/inspect/:matchId',
+    async (req: Request<InspectMatchParams>, res: Response) => {
+        const { matchId } = req.params;
+
+        const result = await riotMatchDetailService.getMatchDetails(
+            'europe',
+            matchId,
+        );
+
+        return res.status(200).json({
+            statusCode: 200,
+            data: result,
+        });
     },
 );
 

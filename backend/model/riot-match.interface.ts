@@ -10,13 +10,16 @@ interface RiotMatchInfo {
     participants: RiotMatchParticipant[];
 }
 
-interface RiotMatchParticipant {
+export interface RiotMatchParticipant {
     puuid: string;
     participantId: number;
     championId: number;
     championName: string;
 
     teamPosition: string;
+    individualPosition: string;
+    positionAssignedByMatchmaking: string;
+
     win: boolean;
 
     visionScore: number;

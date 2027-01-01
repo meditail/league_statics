@@ -81,3 +81,29 @@ export function toParticipantEvent(
         itemId: participantEvent.itemId,
     };
 }
+
+export function toParticipantDB(
+    participant: Participant,
+    matchId: string,
+): MatchParticipantDB {
+    return {
+        matchId,
+        puuid: participant.puuid,
+        participantId: participant.participantId,
+        championId: participant.championId,
+        championName: participant.championName,
+
+        role: participant.role,
+        result: participant.result,
+
+        visionScore: participant.visionScore,
+
+        totalDamageDealtToChampions: participant.totalDamageDealtToChampions,
+        goldEarned: participant.goldEarned,
+        totalDamageTaken: participant.totalDamageTaken,
+
+        kills: participant.kills,
+        deaths: participant.deaths,
+        assists: participant.assists,
+    };
+}

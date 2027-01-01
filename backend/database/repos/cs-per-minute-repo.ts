@@ -1,3 +1,4 @@
+import { PoolClient } from 'pg';
 import { CsPerMinuteDB } from '../../model/db-models.interface';
 import { db } from '../database';
 
@@ -34,7 +35,10 @@ export class CsPerMinuteRepo {
         return result.rows;
     }
 
-    async createMany(csPerMinute: CsPerMinuteDB[]): Promise<void> {
+    async createMany(
+        csPerMinute: CsPerMinuteDB[],
+        pool: PoolClient,
+    ): Promise<void> {
         if (csPerMinute.length === 0) return;
 
         const values: unknown[] = [];
@@ -62,6 +66,6 @@ export class CsPerMinuteRepo {
             VALUES ${placeholders.join(', ')}
         `;
 
-        await db.query(sql, values);
+        await pool.query(sql, values);
     }
 }

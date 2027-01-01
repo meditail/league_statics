@@ -35,7 +35,7 @@ export interface CsPerMinuteDB {
 }
 
 export interface ParticipantEventDB {
-    id: number;
+    id?: number;
     matchId: string;
     puuid: string;
 
